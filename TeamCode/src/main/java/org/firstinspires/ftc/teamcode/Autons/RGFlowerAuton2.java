@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Autons;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.ivy.Scheduler.schedule;
@@ -17,35 +17,27 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.TeleOp.Classes.GusBot;
+import org.firstinspires.ftc.teamcode.TeleOp.Classes.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous
-public class RGGardenAuton2 extends OpMode {
+@Autonomous (preselectTeleOp = "RGTeleOp")
+public class RGFlowerAuton2 extends OpMode {
     private Follower follower;
     private GusBot gus;
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose startPose = p.of(61.5, 9, 270);
-    private final Pose gardenPose = p.of(10, 10, 180);
-    private final Pose gardenControlPose = p.of(64, 23, 0);
-    private final Pose flowerPose = p.of(13, 55, 180);
-    private final Pose flowerControlPose = p.of(25, 56, 0);
-    private final Pose parkControlPose = p.of(46, 65, 0);
-    private final Pose parkPose = p.of(10, 93, 0);
-    private Path shootToGarden() {
-        return curve(startPose, gardenControlPose, gardenPose).linear(startPose, gardenPose);
+    private final Pose startPose = p.of(59, 135, 90);
+    private final Pose flowerShootPose = p.of(53, 133, 91);
+    private final Pose flowerShootControlPose = p.of(59, 115, 0);
+    private final Pose parkControlPose = p.of(60, 97, 0);
+    private final Pose parkPose = p.of(9, 124, 0);
+    private Path Flower() {
+        return curve(startPose, flowerShootControlPose, flowerShootPose).linear(startPose, flowerShootPose);
     }
 
-    private Path gardenToShoot() {
-        return curve(gardenPose, gardenControlPose, startPose).linear(gardenPose, startPose);
-    }
-
-    private Path shootToFlower() {
-        return curve(startPose, flowerControlPose, flowerPose).linear(startPose, flowerPose);
-    }
-
-    private Path flowerToPark() {
-        return curve(flowerPose, parkControlPose, parkPose).linear(flowerPose, parkPose);
+    private Path Park() {
+        return curve(flowerShootPose, parkControlPose, parkPose).linear(flowerShootPose, parkPose);
     }
 
     Command shoot = sequential(
@@ -64,22 +56,18 @@ public class RGGardenAuton2 extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 shootPrep,
-                waitMs(2000),
+                waitMs(10000),
                 shoot,
                 instant(() -> {gus.intake();}),
-                race(follow(follower, shootToGarden()),
-                     waitMs(3000)),
-                waitMs(2000),
-                shootPrep,
-                race(follow(follower, gardenToShoot()),
-                        waitMs(3000)),
-                shoot,
-                instant(() -> {gus.intake();}),
-                race(follow(follower, shootToFlower()),
-                        waitMs(3000)),
+                race(follow(follower, Flower()),
+                        waitMs(2000)),
                 waitMs(3000),
-                instant(() -> {gus.intakeOff();}),
-                follow(follower, flowerToPark())
+                race(follow(follower, Flower()),
+                        waitMs(2000)),
+                shootPrep,
+                instant(() -> {gus.shoot();}),
+                waitMs(2000),
+                follow(follower, Park())
         );
     }
 

@@ -1,6 +1,4 @@
-package org.firstinspires.ftc.teamcode;
-
-import android.graphics.Point;
+package org.firstinspires.ftc.teamcode.TeleOp;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.pedropathing.controllers.PIDController;
@@ -11,9 +9,12 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.seattlesolvers.solverslib.geometry.Pose2d;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.TeleOp.Classes.GusBot;
+import org.firstinspires.ftc.teamcode.TeleOp.Classes.HiveTargeting;
+import org.firstinspires.ftc.teamcode.TeleOp.Classes.OpModeStorage;
+import org.firstinspires.ftc.teamcode.TeleOp.Classes.RGAprilTag;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
@@ -23,6 +24,8 @@ public class RGTeleOp extends OpMode {
 
     private Follower follower;
     private GusBot gus;
+    private RGAprilTag aprilTag;
+    private boolean manual_exposure_set= false;
     private boolean slowMode;
     private boolean holdMode;
     private boolean autoAim;
@@ -36,11 +39,26 @@ public class RGTeleOp extends OpMode {
         follower = Constants.create(hardwareMap);
         gus = new GusBot();
         gus.init(hardwareMap);
+        aprilTag = new RGAprilTag();
+        aprilTag.initAprilTag(hardwareMap);
         slowMode = false;
         holdMode = true;
         autoAim = false;
         hiveTargeting = new HiveTargeting();
         telemetry.addLine("Init Complete. Good Luck Drivers!!");
+        telemetry.update();
+    }
+
+    @Override
+    public void init_loop() {
+        if (!manual_exposure_set) {
+            manual_exposure_set = aprilTag.setManualExposure(2, 225, telemetry);
+        } else {
+            aprilTag.detectionAprilTag(telemetry);
+            telemetry.addData("FLOWER HIVE IS UP",aprilTag.hiveIsUp(false));
+            telemetry.addData("GARDEN HIVE IS UP",aprilTag.hiveIsUp(true));
+
+        }
         telemetry.update();
     }
 
@@ -148,6 +166,20 @@ public class RGTeleOp extends OpMode {
         if (gamepad2.xWasPressed()) {
             gus.blockerDown();
             blockerRunTime.reset();
+        }
+
+        if (gamepad2.right_stick_y < -0.4) {
+            // Negitive numbers are forwards on the joystick
+            gus.blockerUp();
+            blockerRunTime.reset();
+        }
+        else if (gamepad2.right_stick_y > 0.4) {
+            // Positive numbers are Backwards on the joystick
+            gus.blockerDown();
+            blockerRunTime.reset();
+        }
+        else {
+            gus.blockerOff();
         }
 
         if (blockerRunTime.seconds() > GusBot.BLOCKER_POS_TIME) {

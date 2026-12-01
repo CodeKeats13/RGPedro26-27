@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Autons;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
@@ -18,20 +18,22 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.TeleOp.Classes.GusBot;
+import org.firstinspires.ftc.teamcode.TeleOp.Classes.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous
+@Autonomous (preselectTeleOp = "RGTeleOp")
 public class RGGardenAutonEXTRA extends OpMode {
     private Follower follower;
     private GusBot gus;
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose startShootPose = p.of(61.5, 9, 270);
-    private final Pose gardenPose = p.of(10, 10, 180);
+    private final Pose startShootPose = p.of(60, 9, 270);
+    private final Pose gardenPose = p.of(10, 9, 180);
     private final Pose gardenControlPose = p.of(64, 23, 0);
     private final Pose flowerPose = p.of(13, 55, 180);
     private final Pose flowerControlPose = p.of(25, 56, 0);
-    private final Pose Shoot2Pose = p.of(31, 126, 120);
+    private final Pose Shoot2Pose = p.of(27, 126, 120);
     private final Pose parkControlPose = p.of(46, 65, 0);
     private final Pose parkPose = p.of(10, 93, 0);
     private Path shootToGarden() {
@@ -78,7 +80,7 @@ public class RGGardenAutonEXTRA extends OpMode {
                 waitMs(2000),
                 shootPrep,
                 race(follow(follower, gardenToShoot2()),
-                        waitMs(3000)),
+                        waitMs(5000)),
                 shoot,
                 instant(() -> {gus.intake();}),
                 race(follow(follower, shoot2ToFlower()),
