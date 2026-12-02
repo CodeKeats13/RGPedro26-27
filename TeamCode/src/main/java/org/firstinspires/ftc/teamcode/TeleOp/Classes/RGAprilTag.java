@@ -40,7 +40,7 @@ public class RGAprilTag{
                 DistanceUnit.INCH,
                 -3,  // X: Right (+) / Left (-) offset from robot center
                 -3.5,  // Y: Forward (+) / Backward (-) offset from robot center
-                14.25,  // Z: Up (+) / Down (-) height from the ground
+                15,  // Z: Up (+) / Down (-) height from the ground
                 0     // Acquisition time (leave as 0)
         );
 
@@ -48,7 +48,7 @@ public class RGAprilTag{
         YawPitchRollAngles cameraOrientation = new YawPitchRollAngles(
                 AngleUnit.DEGREES,
                 0.0,   // Yaw: Counter-clockwise (+) / Clockwise (-) turn
-                60,   // Pitch: Tilted up (+) / Tilted down (-)
+                55,   // Pitch: Tilted up (+) / Tilted down (-)
                 0, // Roll: 180 for upside down, 90 or -90 for sideways
                 0      // Acquisition time (leave as 0)
         );
@@ -87,7 +87,7 @@ public class RGAprilTag{
         // Set the camera (webcam vs. built-in RC phone camera).
         if (USE_WEBCAM) {
             builder.setCamera(hardwareMap.get(WebcamName.class, "Webcam 1"));
-            //builder.setCameraResolution(new Size(1920, 1080));
+            builder.setCameraResolution(new Size(1920, 1080));
         } else {
             builder.setCamera(BuiltinCameraDirection.BACK);
         }
@@ -158,13 +158,13 @@ public class RGAprilTag{
                 if (garden_side) {
                     if ((det.metadata.name == "RED AUDIENCE"
                             || det.metadata.name == "BLUE SCORING")
-                            && Math.abs(det.ftcPose.roll) > 90) {
+                            && Math.abs(det.ftcPose.roll) < 90) {
                         return true;
                     }
                 } else {
                     if ((det.metadata.name == "RED SCORING"
                             || det.metadata.name == "BLUE AUDIENCE")
-                            && Math.abs(det.ftcPose.roll) > 90) {
+                            && Math.abs(det.ftcPose.roll) < 90) {
                         return true;
                     }
                 }
