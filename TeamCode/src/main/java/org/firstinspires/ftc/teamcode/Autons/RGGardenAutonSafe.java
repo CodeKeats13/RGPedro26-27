@@ -32,7 +32,7 @@ public class RGGardenAutonSafe extends OpMode {
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose startPose = p.of(60, 9, 270);
     private final Pose gardenPose = p.of(10, 10, 180);
-    private final Pose gardenControlPose = p.of(64, 23, 0);
+    private final Pose gardenControlPose = p.of(64, 17, 0);
     private final Pose flowerPose = p.of(13, 55, 180);
     private final Pose flowerControlPose = p.of(28, 56, 0);
     private final Pose parkFlowerControlPose = p.of(54, 70, 0);
@@ -82,7 +82,6 @@ public class RGGardenAutonSafe extends OpMode {
                 waitMs(3000),
                 shootPrep,
                 race(follow(follower,gardenToShoot()), waitMs(3000)),
-                waitMs(2000),
                 conditional(
                         ()-> aprilTag.hiveIsUp(true),
                         sequential(
