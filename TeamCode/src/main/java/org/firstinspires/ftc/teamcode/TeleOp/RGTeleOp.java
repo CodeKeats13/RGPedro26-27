@@ -8,6 +8,10 @@ import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -29,6 +33,7 @@ public class RGTeleOp extends OpMode {
     private boolean slowMode;
     private boolean holdMode;
     private boolean autoAim;
+    private Servo indicator = null;
     private final PIDController headingController = new PIDController(2.0, 0.0, 0.1);
     private HiveTargeting hiveTargeting;
     private double targetHeading;
@@ -44,6 +49,7 @@ public class RGTeleOp extends OpMode {
         slowMode = false;
         holdMode = true;
         autoAim = false;
+        indicator = hardwareMap.get(Servo.class, "Indicator Light");
         hiveTargeting = new HiveTargeting();
         telemetry.addLine("Init Complete. Good Luck Drivers!!");
         telemetry.update();

@@ -43,7 +43,7 @@ public class RGGardenAutonDinos extends OpMode {
     private final Pose parkPose = p.of(10, 95, 0);
     private final Pose flowerSideShootPose = p.of(60, 134, 90);
     private final Pose preFlowerSideShootPose = p.of(60, 125, 90);
-    private final Pose prePreFlowerSideShootPathPose = p.of(62, 10, 270);
+    private final Pose prePreFlowerSideShootPathPose = p.of(63, 10, 270);
     private final Pose flowerSideShootParkControlPose = p.of(44, 95, 0);
     private Path shootToGarden() {
         return curve(startPose, gardenControlPose, gardenPose).linear(startPose, gardenPose);
@@ -154,7 +154,6 @@ public class RGGardenAutonDinos extends OpMode {
         telemetry.addData("Garden Hive is Up",aprilTag.hiveIsUp(true));
         gus.openNectar();
         Scheduler.reset();
-
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         follower.update();

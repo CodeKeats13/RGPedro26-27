@@ -12,9 +12,9 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class GusBot {
 
     // CONSTANTS
-    public static double POLLEN_GATE_OPEN_POS = 0.15;
+    public static double POLLEN_GATE_OPEN_POS = 0;
     public static double NECTAR_GATE_OPEN_POS = 0.3;
-    public static double POLLEN_GATE_CLOSED_POS = 0.285;
+    public static double POLLEN_GATE_CLOSED_POS = 0.4;
     public static double NECTAR_GATE_CLOSED_POS = 0;
     public static double INTAKE_FORWARD_PWR = 0.8;
     public static double INTAKE_BACKWARD_PWR = -0.8;
@@ -25,6 +25,19 @@ public class GusBot {
     public static double NECTAR_P = 200;
     public static double NECTAR_F = 10;
     public static double BLOCKER_POS_TIME = 10;
+    public static double INDICATOR_BLACK = 0;
+    public static double INDICATOR_RED = 0.279;
+    public static double INDICATOR_ORANGE = 0.333;
+    public static double INDICATOR_GOLD = 0.357;
+    public static double INDICATOR_YELLOW = 0.388;
+    public static double INDICATOR_SAGE = 0.444;
+    public static double INDICATOR_GREEN = 0.500;
+    public static double INDICATOR_AZURE = 0.555;
+    public static double INDICATOR_BLUE = 0.611;
+    public static double INDICATOR_INDIGO = 0.666;
+    public static double INDICATOR_VIOLET = 0.722;
+    public static double INDICATOR_WHITE = 1;
+
 
 
     private DcMotor intakeTop;
@@ -34,7 +47,6 @@ public class GusBot {
     private Servo pollenGate;
     private Servo nectarGate;
     private CRServo blocker;
-
 
 
     public void init(HardwareMap hardwareMap) {

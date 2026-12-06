@@ -43,10 +43,10 @@ public class RGGardenAutonSolo extends OpMode {
     private final Pose parkPose = p.of(10, 95, 0);
     private final Pose flowerSideShootPose = p.of(60, 134, 90);
     private final Pose preFlowerSideShootPose = p.of(60, 125, 90);
-    private final Pose prePreFlowerSideShootPathPose = p.of(62, 10, 270);
+    private final Pose prePreFlowerSideShootPathPose = p.of(63, 10, 270);
     private final Pose flowerSideShootParkControlPose = p.of(44, 95, 0);
-    private final Pose flowerSidePickupPose = p.of(53, 133, 91);
-    private final Pose flowerSideShootToFlowerSidePickupControlPose = p.of(57, 100, 0);
+    private final Pose flowerSidePickupPose = p.of(55, 133, 91);
+    private final Pose flowerSideShootToFlowerSidePickupControlPose = p.of(58, 100, 0);
 
     private Path shootToGarden() {
         return curve(startPose, gardenControlPose, gardenPose).linear(startPose, gardenPose);
@@ -149,10 +149,11 @@ public class RGGardenAutonSolo extends OpMode {
                                 waitMs(500),
                                 shoot,
                                 instant(() -> {gus.intake();}),
+                                waitMs(150),
+                                race(follow(follower, flowerSideShootToFlowerSidePickup()), waitMs(2000)),
                                 waitMs(2000),
-                                race(follow(follower, flowerSideShootToFlowerSidePickup()), waitMs(2000)),
                                 shootPrep,
-                                race(follow(follower, flowerSideShootToFlowerSidePickup()), waitMs(2000)),
+                                race(follow(follower, flowerSidePickupToFlowerSideShoot()), waitMs(2000)),
                                 waitMs(500),
                                 shoot,
                                 race(follow(follower, flowerSideShootToPark()), waitMs(3000))
