@@ -33,7 +33,6 @@ public class RGTeleOp extends OpMode {
     private boolean slowMode;
     private boolean holdMode;
     private boolean autoAim;
-    private Servo indicator = null;
     private final PIDController headingController = new PIDController(2.0, 0.0, 0.1);
     private HiveTargeting hiveTargeting;
     private double targetHeading;
@@ -49,7 +48,6 @@ public class RGTeleOp extends OpMode {
         slowMode = false;
         holdMode = true;
         autoAim = false;
-        indicator = hardwareMap.get(Servo.class, "Indicator Light");
         hiveTargeting = new HiveTargeting();
         telemetry.addLine("Init Complete. Good Luck Drivers!!");
         telemetry.update();
@@ -100,13 +98,17 @@ public class RGTeleOp extends OpMode {
             }
             //Hive Targeting Driving
             powers = ManualDrive.headingLock(follower, headingController, powers, targetHeading);
+            gus.indcatorSetGreen();
 
+        } else {
+            gus.indcatorSetRed();
         }
         //Normal driving
         powers = ManualDrive.fieldCentric(
                 powers,
                 follower.pose().heading()
         );
+
 
         if (holdMode) {
             ManualDrive.driveOrHold(follower, powers);

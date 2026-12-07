@@ -40,7 +40,7 @@ public class RGGardenAutonDinos extends OpMode {
     private final Pose flowerControlPose = p.of(28, 56, 0);
     private final Pose flowerParkControlPose = p.of(54, 70, 0);
     private final Pose shootParkControlPose = p.of(30, 20, 0);
-    private final Pose parkPose = p.of(10, 95, 0);
+    private final Pose parkPose = p.of(12, 95, 0);
     private final Pose flowerSideShootPose = p.of(60, 134, 90);
     private final Pose preFlowerSideShootPose = p.of(60, 125, 90);
     private final Pose prePreFlowerSideShootPathPose = p.of(63, 10, 270);
@@ -119,8 +119,7 @@ public class RGGardenAutonDinos extends OpMode {
                                 race(follow(follower, shootToFlower()), waitMs(4000)),
                                 waitMs(1500),
                                 instant(() -> {gus.intakeOff();}),
-                                follow(follower, flowerToShoot()),
-                                shootPrep
+                                follow(follower, flowerToPark())
                         ),
                         waitMs(0)
                 ),

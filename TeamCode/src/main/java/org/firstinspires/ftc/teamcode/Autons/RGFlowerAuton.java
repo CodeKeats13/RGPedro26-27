@@ -35,7 +35,7 @@ public class RGFlowerAuton extends OpMode {
     private final Pose flowerShootPose = p.of(53, 133, 91);
     private final Pose flowerShootControlPose = p.of(59, 115, 0);
     private final Pose parkControlPose = p.of(60, 97, 0);
-    private final Pose parkPose = p.of(9, 124, 0);
+    private final Pose parkPose = p.of(12, 124, 0);
     private Path shootToFlower() {
         return curve(startPose, flowerShootControlPose, flowerShootPose).linear(startPose, flowerShootPose);
     }

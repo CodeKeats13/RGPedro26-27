@@ -8,7 +8,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class HiveTargeting {
     private static final double FIELD_CENTER = 72;
-    private static final double HIVE_OFFSET_X = 12.75; // all hive buckets are 12.75” left/right from center field
+    private static final double HIVE_OFFSET_X = 12.25; // all hive buckets are 12.75” left/right from center field
     private static final double HIVE_OFFSET_Y = 19.75; // all hive buckets are 19.75” forward/back from center field
     private static final Pose flowerHive = PoseFactory.degrees().of(FIELD_CENTER - HIVE_OFFSET_X, FIELD_CENTER + HIVE_OFFSET_Y, 0);
     private static final Pose gardenHive = PoseFactory.degrees().of(FIELD_CENTER - HIVE_OFFSET_X, FIELD_CENTER - HIVE_OFFSET_Y, 0);

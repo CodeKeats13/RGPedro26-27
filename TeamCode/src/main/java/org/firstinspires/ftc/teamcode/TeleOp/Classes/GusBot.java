@@ -47,6 +47,8 @@ public class GusBot {
     private Servo pollenGate;
     private Servo nectarGate;
     private CRServo blocker;
+    private Servo indicator = null;
+
 
 
     public void init(HardwareMap hardwareMap) {
@@ -62,6 +64,7 @@ public class GusBot {
         pollen = hardwareMap.get(DcMotorEx.class, "Pollen");
         nectar = hardwareMap.get(DcMotorEx.class, "Nectar");
         blocker = hardwareMap.get(CRServo.class, "Blocker");
+        indicator = hardwareMap.get(Servo.class, "Indicator Light");
 
         intakeTop.setDirection(DcMotor.Direction.REVERSE);
         intakeBottom.setDirection(DcMotor.Direction.REVERSE);
@@ -157,6 +160,54 @@ public class GusBot {
 
     public double getNectarVelocity() {
         return nectar.getVelocity();
+    }
+
+    public void indcatorSetBlack() {
+        indicator.setPosition(INDICATOR_BLACK);
+    }
+
+    public void indcatorSetRed() {
+        indicator.setPosition(INDICATOR_RED);
+    }
+
+    public void indcatorSetOrange() {
+        indicator.setPosition(INDICATOR_ORANGE);
+    }
+
+    public void indcatorSetGold() {
+        indicator.setPosition(INDICATOR_GOLD);
+    }
+
+    public void indcatorSetYellow() {
+        indicator.setPosition(INDICATOR_YELLOW);
+    }
+
+    public void indcatorSetSage() {
+        indicator.setPosition(INDICATOR_SAGE);
+    }
+
+    public void indcatorSetGreen() {
+        indicator.setPosition(INDICATOR_GREEN);
+    }
+
+    public void indcatorSetAzure() {
+        indicator.setPosition(INDICATOR_AZURE);
+    }
+
+    public void indcatorSetBlue() {
+        indicator.setPosition(INDICATOR_BLUE);
+    }
+
+    public void indcatorSetIndigo() {
+        indicator.setPosition(INDICATOR_INDIGO);
+    }
+
+    public void indcatorSetViolet() {
+        indicator.setPosition(INDICATOR_VIOLET);
+    }
+
+    public void indcatorSetWhite() {
+        indicator.setPosition(INDICATOR_WHITE);
     }
 
 }
