@@ -20,13 +20,13 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.GusBot;
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.OpModeStorage;
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.RGAprilTag;
+import org.firstinspires.ftc.teamcode.Classes.GusBot;
+import org.firstinspires.ftc.teamcode.Classes.OpModeStorage;
+import org.firstinspires.ftc.teamcode.Classes.RGAprilTag;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous (preselectTeleOp = "RGTeleOp")
-public class RGGardenAutonDinos extends OpMode {
+public class RGGardenAuton extends OpMode {
     private Follower follower;
     private GusBot gus;
     private RGAprilTag aprilTag;
@@ -41,6 +41,7 @@ public class RGGardenAutonDinos extends OpMode {
     private final Pose flowerParkControlPose = p.of(54, 70, 0);
     private final Pose shootParkControlPose = p.of(30, 20, 0);
     private final Pose parkPose = p.of(12, 95, 0);
+    private final Pose postGardenToParkControlPose = p.of(60, 72, 0);
     private final Pose flowerSideShootPose = p.of(60, 134, 90);
     private final Pose preFlowerSideShootPose = p.of(60, 125, 90);
     private final Pose prePreFlowerSideShootPathPose = p.of(63, 10, 270);
@@ -55,6 +56,10 @@ public class RGGardenAutonDinos extends OpMode {
 
     private Path postGardenToShoot() {
         return curve(postGardenPose, gardenControlPose, startPose).linear(postGardenPose, startPose);
+    }
+
+    private Path postGardenToPark() {
+        return curve(postGardenPose, postGardenToParkControlPose, parkPose).linear(postGardenPose, parkPose);
     }
 
     private Path shootToFlower() {
@@ -106,20 +111,20 @@ public class RGGardenAutonDinos extends OpMode {
                 waitMs(1500),
                 shoot,
                 instant(() -> {gus.intake();}),
-                race(follow(follower, shootToGarden()), waitMs(3000)),
-                race(follow(follower, gardenToPostGarden()), waitMs(750)),
+                race(follow(follower, shootToFlower()), waitMs(3000)),
                 waitMs(1000),
                 shootPrep,
-                race(follow(follower, postGardenToShoot()), waitMs(3000)),
+                race(follow(follower, flowerToShoot()), waitMs(3000)),
                 conditional(
                         ()-> aprilTag.hiveIsUp(true),
                         sequential(
                                 shoot,
                                 instant(() -> {gus.intake();}),
-                                race(follow(follower, shootToFlower()), waitMs(4000)),
+                                race(follow(follower, shootToGarden()), waitMs(2000)),
+                                race(follow(follower, gardenToPostGarden()), waitMs(500)),
                                 waitMs(1500),
                                 instant(() -> {gus.intakeOff();}),
-                                follow(follower, flowerToPark())
+                                race(follow(follower, postGardenToPark()), waitMs(4000))
                         ),
                         waitMs(0)
                 ),
@@ -128,17 +133,24 @@ public class RGGardenAutonDinos extends OpMode {
                         ()-> aprilTag.hiveIsUp(true),
                         sequential(
                                 shoot,
-                                follow(follower, shootToPark())
+                                instant(() -> {gus.intake();}),
+                                race(follow(follower, shootToGarden()), waitMs(2000)),
+                                race(follow(follower, gardenToPostGarden()), waitMs(500)),
+                                waitMs(1500),
+                                shootPrep,
+                                race(follow(follower, postGardenToShoot()), waitMs(2000)),
+                                shoot,
+                                race(follow(follower, shootToPark()), waitMs(4000))
                         ),
                         sequential(
                                 instant(() -> {gus.intake();}),
                                 race(follow(follower, shootToPrePreFlowerSideShoot()), waitMs(500)),
-                                race(follow(follower, prePreFlowerSideShootToPreFlowerSideShoot()), waitMs(3000)),
+                                race(follow(follower, prePreFlowerSideShootToPreFlowerSideShoot()), waitMs(2000)),
                                 shootPrep,
                                 race(follow(follower, preFlowerSideShootToFlowerSideShoot()), waitMs(1000)),
                                 waitMs(500),
                                 shoot,
-                                race(follow(follower, flowerSideShootToPark()), waitMs(3000))
+                                race(follow(follower, flowerSideShootToPark()), waitMs(2000))
                         )
                 )
         );

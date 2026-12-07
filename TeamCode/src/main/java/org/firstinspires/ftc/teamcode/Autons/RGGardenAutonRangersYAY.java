@@ -20,9 +20,9 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.GusBot;
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.OpModeStorage;
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.RGAprilTag;
+import org.firstinspires.ftc.teamcode.Classes.GusBot;
+import org.firstinspires.ftc.teamcode.Classes.OpModeStorage;
+import org.firstinspires.ftc.teamcode.Classes.RGAprilTag;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous (preselectTeleOp = "RGTeleOp")
@@ -111,20 +111,20 @@ public class RGGardenAutonRangersYAY extends OpMode {
                 waitMs(1500),
                 shoot,
                 instant(() -> {gus.intake();}),
-                race(follow(follower, shootToFlower()), waitMs(4000)),
+                race(follow(follower, shootToFlower()), waitMs(3000)),
                 waitMs(1000),
                 shootPrep,
-                race(follow(follower, flowerToShoot()), waitMs(4000)),
+                race(follow(follower, flowerToShoot()), waitMs(3000)),
                 conditional(
                         ()-> aprilTag.hiveIsUp(true),
                         sequential(
                                 shoot,
                                 instant(() -> {gus.intake();}),
-                                race(follow(follower, shootToGarden()), waitMs(3000)),
+                                race(follow(follower, shootToGarden()), waitMs(2000)),
                                 race(follow(follower, gardenToPostGarden()), waitMs(500)),
                                 waitMs(1500),
                                 instant(() -> {gus.intakeOff();}),
-                                race(follow(follower, postGardenToPark()), waitMs(5000))
+                                race(follow(follower, postGardenToPark()), waitMs(4000))
                         ),
                         waitMs(0)
                 ),
@@ -134,23 +134,23 @@ public class RGGardenAutonRangersYAY extends OpMode {
                         sequential(
                                 shoot,
                                 instant(() -> {gus.intake();}),
-                                race(follow(follower, shootToGarden()), waitMs(3000)),
+                                race(follow(follower, shootToGarden()), waitMs(2000)),
                                 race(follow(follower, gardenToPostGarden()), waitMs(500)),
                                 waitMs(1500),
                                 shootPrep,
-                                race(follow(follower, postGardenToShoot()), waitMs(3000)),
+                                race(follow(follower, postGardenToShoot()), waitMs(2000)),
                                 shoot,
-                                race(follow(follower, shootToPark()), waitMs(5000))
+                                race(follow(follower, shootToPark()), waitMs(4000))
                         ),
                         sequential(
                                 instant(() -> {gus.intake();}),
                                 race(follow(follower, shootToPrePreFlowerSideShoot()), waitMs(500)),
-                                race(follow(follower, prePreFlowerSideShootToPreFlowerSideShoot()), waitMs(3000)),
+                                race(follow(follower, prePreFlowerSideShootToPreFlowerSideShoot()), waitMs(2000)),
                                 shootPrep,
                                 race(follow(follower, preFlowerSideShootToFlowerSideShoot()), waitMs(1000)),
                                 waitMs(500),
                                 shoot,
-                                race(follow(follower, flowerSideShootToPark()), waitMs(3000))
+                                race(follow(follower, flowerSideShootToPark()), waitMs(2000))
                         )
                 )
         );

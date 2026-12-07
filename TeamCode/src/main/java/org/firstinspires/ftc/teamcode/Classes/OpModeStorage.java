@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.TeleOp.Classes;
+package org.firstinspires.ftc.teamcode.Classes;
 //Make sure this matches your file location
 
 import com.pedropathing.math.Pose;

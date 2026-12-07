@@ -19,9 +19,9 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.GusBot;
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.OpModeStorage;
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.RGAprilTag;
+import org.firstinspires.ftc.teamcode.Classes.GusBot;
+import org.firstinspires.ftc.teamcode.Classes.OpModeStorage;
+import org.firstinspires.ftc.teamcode.Classes.RGAprilTag;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous (preselectTeleOp = "RGTeleOp")

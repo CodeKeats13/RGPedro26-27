@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Autons;
 
 import static com.pedropathing.api.Paths.curve;
+import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.conditional;
 import static com.pedropathing.ivy.commands.Commands.instant;
@@ -18,9 +19,9 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.GusBot;
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.OpModeStorage;
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.RGAprilTag;
+import org.firstinspires.ftc.teamcode.Classes.GusBot;
+import org.firstinspires.ftc.teamcode.Classes.OpModeStorage;
+import org.firstinspires.ftc.teamcode.Classes.RGAprilTag;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous (preselectTeleOp = "RGTeleOp")
@@ -32,6 +33,7 @@ public class RGGardenAutonSafe extends OpMode {
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose startPose = p.of(60, 9, 270);
     private final Pose gardenPose = p.of(10, 10, 180);
+    private final Pose postGardenPose = p.of(12, 10, 180);
     private final Pose gardenControlPose = p.of(64, 17, 0);
     private final Pose flowerPose = p.of(13, 55, 180);
     private final Pose flowerControlPose = p.of(28, 56, 0);
@@ -42,8 +44,12 @@ public class RGGardenAutonSafe extends OpMode {
         return curve(startPose, gardenControlPose, gardenPose).linear(startPose, gardenPose);
     }
 
-    private Path gardenToShoot() {
-        return curve(gardenPose, gardenControlPose, startPose).linear(gardenPose, startPose);
+    private Path gardenToPostGarden() {
+        return line(gardenPose, postGardenPose).constant(gardenPose);
+    }
+
+    private Path postGardenToShoot() {
+        return curve(postGardenPose, gardenControlPose, startPose).linear(postGardenPose, startPose);
     }
 
     private Path shootToFlower() {
@@ -78,16 +84,17 @@ public class RGGardenAutonSafe extends OpMode {
                 waitMs(1500),
                 shoot,
                 instant(() -> {gus.intake();}),
-                race(follow(follower, shootToGarden()), waitMs(3000)),
-                waitMs(3000),
+                race(follow(follower, shootToGarden()), waitMs(2000)),
+                race(follow(follower, gardenToPostGarden()), waitMs(500)),
+                waitMs(1500),
                 shootPrep,
-                race(follow(follower,gardenToShoot()), waitMs(3000)),
+                race(follow(follower,postGardenToShoot()), waitMs(2000)),
                 conditional(
                         ()-> aprilTag.hiveIsUp(true),
                         sequential(
                                 shoot,
                                 instant(() -> {gus.intake();}),
-                                race(follow(follower, shootToFlower()), waitMs(4000)),
+                                race(follow(follower, shootToFlower()), waitMs(3000)),
                                 waitMs(2000),
                                 instant(() -> {gus.intakeOff();}),
                                 follow(follower, flowerToPark())

@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
-import org.firstinspires.ftc.teamcode.TeleOp.Classes.GusBot;
+import org.firstinspires.ftc.teamcode.Classes.GusBot;
 
 @TeleOp
 public class ShooterTunerTest extends OpMode {

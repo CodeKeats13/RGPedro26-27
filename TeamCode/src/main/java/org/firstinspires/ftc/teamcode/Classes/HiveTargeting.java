@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.TeleOp.Classes;
+package org.firstinspires.ftc.teamcode.Classes;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;

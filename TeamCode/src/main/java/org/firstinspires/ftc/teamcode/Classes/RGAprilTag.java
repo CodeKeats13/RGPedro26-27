@@ -1,6 +1,6 @@
 
 
-package org.firstinspires.ftc.teamcode.TeleOp.Classes;
+package org.firstinspires.ftc.teamcode.Classes;
 import android.util.Size;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
