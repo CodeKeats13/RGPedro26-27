@@ -232,6 +232,7 @@ public class RGTeleOp extends OpMode {
         dashboardTelemetry.addData("Nectar Velocity", gus.getNectarVelocity());
         dashboardTelemetry.addData("Pollen", gus.getPollenVelocity() > 1575 ? "READY" : "NOT_READY");
         dashboardTelemetry.addData("Nectar", gus.getNectarVelocity() > 1600 ? "READY" : "NOT_READY");
+        dashboardTelemetry.addData("Distance To Hive", hiveTargeting.calculateDistanceToClosestTarget(robotPose));
         dashboardTelemetry.update();
 
         //Driver Hub Telemetry
@@ -248,6 +249,7 @@ public class RGTeleOp extends OpMode {
         telemetry.addData("Nectar Velocity", gus.getNectarVelocity());
         telemetry.addData("Pollen", gus.getPollenVelocity() > 1575 ? "READY" : "NOT_READY");
         telemetry.addData("Nectar", gus.getNectarVelocity() > 1600 ? "READY" : "NOT_READY");
+        telemetry.addData("Distance To Hive", hiveTargeting.calculateDistanceToClosestTarget(robotPose));
         telemetry.update();
     }
 }
