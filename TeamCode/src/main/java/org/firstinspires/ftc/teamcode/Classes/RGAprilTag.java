@@ -48,7 +48,7 @@ public class RGAprilTag{
         YawPitchRollAngles cameraOrientation = new YawPitchRollAngles(
                 AngleUnit.DEGREES,
                 0.0,   // Yaw: Counter-clockwise (+) / Clockwise (-) turn
-                55,   // Pitch: Tilted up (+) / Tilted down (-)
+                40,   // Pitch: Tilted up (+) / Tilted down (-)
                 0, // Roll: 180 for upside down, 90 or -90 for sideways
                 0      // Acquisition time (leave as 0)
         );

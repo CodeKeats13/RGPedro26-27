@@ -33,14 +33,14 @@ public class RGGardenAutonRangersYAY extends OpMode {
     private boolean manual_exposure_set = false;
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose startPose = p.of(60, 9, 270);
-    private final Pose gardenPose = p.of(10, 10, 180);
-    private final Pose postGardenPose = p.of(12, 10, 180);
-    private final Pose gardenControlPose = p.of(64, 17, 0);
+    private final Pose gardenPose = p.of(10, 10, 270);
+    private final Pose postGardenPose = p.of(10, 12, 270);
+    private final Pose gardenControlPose = p.of(36, 36, 0);
     private final Pose flowerPose = p.of(13, 55, 180);
     private final Pose flowerControlPose = p.of(28, 56, 0);
     private final Pose flowerParkControlPose = p.of(54, 70, 0);
     private final Pose shootParkControlPose = p.of(30, 20, 0);
-    private final Pose parkPose = p.of(12, 95, 0);
+    private final Pose parkPose = p.of(14, 95, 0);
     private final Pose postGardenToParkControlPose = p.of(60, 72, 0);
     private final Pose flowerSideShootPose = p.of(60, 134, 90);
     private final Pose preFlowerSideShootPose = p.of(60, 125, 90);
@@ -94,12 +94,12 @@ public class RGGardenAutonRangersYAY extends OpMode {
     Command shoot = sequential(
             instant(() -> {gus.shoot();}),
             waitMs(2000),
-            instant(() -> {gus.shootersOff();}),
+            instant(() -> {gus.setValueShootersOff();}),
             instant(() -> {gus.closeGates();})
     );
 
     Command shootPrep = sequential(
-            instant(() -> {gus.shootersOn();}),
+            instant(() -> {gus.setValueShootersOn();}),
             instant(() -> {gus.intakeOff();})
     );
     Command waitForGardenHive = waitUntil(() -> aprilTag.hiveIsUp(true));

@@ -33,21 +33,21 @@ public class RGGardenAuton extends OpMode {
     private boolean manual_exposure_set = false;
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose startPose = p.of(60, 9, 270);
-    private final Pose gardenPose = p.of(10, 10, 180);
-    private final Pose postGardenPose = p.of(12, 10, 180);
-    private final Pose gardenControlPose = p.of(64, 17, 0);
+    private final Pose gardenPose = p.of(10, 10, 260);
+    private final Pose postGardenPose = p.of(10, 12, 260);
+    private final Pose gardenControlPose = p.of(36, 20, 0);
     private final Pose flowerPose = p.of(13, 55, 180);
     private final Pose flowerControlPose = p.of(28, 56, 0);
     private final Pose flowerParkControlPose = p.of(54, 70, 0);
     private final Pose shootParkControlPose = p.of(30, 20, 0);
-    private final Pose parkPose = p.of(12, 95, 0);
+    private final Pose parkPose = p.of(14, 95, 0);
     private final Pose postGardenToParkControlPose = p.of(60, 72, 0);
     private final Pose flowerSideShootPose = p.of(60, 134, 90);
     private final Pose preFlowerSideShootPose = p.of(60, 125, 90);
     private final Pose prePreFlowerSideShootPathPose = p.of(63, 10, 270);
     private final Pose flowerSideShootParkControlPose = p.of(44, 95, 0);
     private Path shootToGarden() {
-        return curve(startPose, gardenControlPose, gardenPose).linear(startPose, gardenPose);
+        return curve(startPose, gardenControlPose, gardenPose).constant(gardenPose);
     }
 
     private Path gardenToPostGarden() {
@@ -55,7 +55,7 @@ public class RGGardenAuton extends OpMode {
     }
 
     private Path postGardenToShoot() {
-        return curve(postGardenPose, gardenControlPose, startPose).linear(postGardenPose, startPose);
+        return curve(postGardenPose, gardenControlPose, startPose).constant(startPose);
     }
 
     private Path postGardenToPark() {
@@ -94,12 +94,12 @@ public class RGGardenAuton extends OpMode {
     Command shoot = sequential(
             instant(() -> {gus.shoot();}),
             waitMs(2000),
-            instant(() -> {gus.shootersOff();}),
+            instant(() -> {gus.setValueShootersOff();}),
             instant(() -> {gus.closeGates();})
     );
 
     Command shootPrep = sequential(
-            instant(() -> {gus.shootersOn();}),
+            instant(() -> {gus.setValueShootersOn();}),
             instant(() -> {gus.intakeOff();})
     );
     Command waitForGardenHive = waitUntil(() -> aprilTag.hiveIsUp(true));
@@ -111,20 +111,29 @@ public class RGGardenAuton extends OpMode {
                 waitMs(1500),
                 shoot,
                 instant(() -> {gus.intake();}),
-                race(follow(follower, shootToFlower()), waitMs(3000)),
-                waitMs(1000),
+                race(follow(follower, shootToGarden()), waitMs(2000)),
+                race(follow(follower, gardenToPostGarden()), waitMs(500)),
+                waitMs(1500),
                 shootPrep,
-                race(follow(follower, flowerToShoot()), waitMs(3000)),
+                race(follow(follower, postGardenToShoot()), waitMs(2000)),
                 conditional(
                         ()-> aprilTag.hiveIsUp(true),
                         sequential(
                                 shoot,
                                 instant(() -> {gus.intake();}),
-                                race(follow(follower, shootToGarden()), waitMs(2000)),
-                                race(follow(follower, gardenToPostGarden()), waitMs(500)),
-                                waitMs(1500),
-                                instant(() -> {gus.intakeOff();}),
-                                race(follow(follower, postGardenToPark()), waitMs(4000))
+                                race(follow(follower, shootToFlower()), waitMs(3000)),
+                                waitMs(1000),
+                                shootPrep,
+                                race(follow(follower, flowerToShoot()), waitMs(3000)),
+                                conditional(
+                                        ()-> aprilTag.hiveIsUp(true),
+                                        sequential(
+                                                shoot,
+                                                race(follow(follower, shootToPark()), waitMs(4000))
+                                        ),
+                                        waitMs(0)
+                                )
+
                         ),
                         waitMs(0)
                 ),
@@ -134,11 +143,10 @@ public class RGGardenAuton extends OpMode {
                         sequential(
                                 shoot,
                                 instant(() -> {gus.intake();}),
-                                race(follow(follower, shootToGarden()), waitMs(2000)),
-                                race(follow(follower, gardenToPostGarden()), waitMs(500)),
-                                waitMs(1500),
+                                race(follow(follower, shootToFlower()), waitMs(3000)),
+                                waitMs(1000),
                                 shootPrep,
-                                race(follow(follower, postGardenToShoot()), waitMs(2000)),
+                                race(follow(follower, flowerToShoot()), waitMs(3000)),
                                 shoot,
                                 race(follow(follower, shootToPark()), waitMs(4000))
                         ),

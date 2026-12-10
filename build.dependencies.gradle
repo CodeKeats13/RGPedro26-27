@@ -20,8 +20,8 @@ dependencies {
     implementation 'com.pedropathing:revhub:3.0.2'
     implementation 'com.pedropathing:tuning:1.0.3'
 
-    //FtcDash
-    implementation 'com.acmerobotics.dashboard:dashboard:0.6.0'
+    //Sloth
+    implementation 'com.acmerobotics.slothboard:dashboard:0.3.2+0.6.0'
 
     //Ivy
     implementation 'com.pedropathing.ivy:pedro:1.1.1'

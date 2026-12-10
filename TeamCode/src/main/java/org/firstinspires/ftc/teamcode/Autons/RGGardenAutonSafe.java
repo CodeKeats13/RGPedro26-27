@@ -39,7 +39,7 @@ public class RGGardenAutonSafe extends OpMode {
     private final Pose flowerControlPose = p.of(28, 56, 0);
     private final Pose parkFlowerControlPose = p.of(54, 70, 0);
     private final Pose parkShootControlPose = p.of(30, 20, 0);
-    private final Pose parkPose = p.of(12, 95, 0);
+    private final Pose parkPose = p.of(14, 95, 0);
     private Path shootToGarden() {
         return curve(startPose, gardenControlPose, gardenPose).linear(startPose, gardenPose);
     }
@@ -67,12 +67,12 @@ public class RGGardenAutonSafe extends OpMode {
     Command shoot = sequential(
             instant(() -> {gus.shoot();}),
             waitMs(2000),
-            instant(() -> {gus.shootersOff();}),
+            instant(() -> {gus.setValueShootersOff();}),
             instant(() -> {gus.closeGates();})
     );
 
     Command shootPrep = sequential(
-            instant(() -> {gus.shootersOn();}),
+            instant(() -> {gus.setValueShootersOn();}),
             instant(() -> {gus.intakeOff();})
     );
 

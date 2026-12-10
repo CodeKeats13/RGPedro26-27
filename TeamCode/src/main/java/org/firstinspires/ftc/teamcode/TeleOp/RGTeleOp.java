@@ -77,6 +77,9 @@ public class RGTeleOp extends OpMode {
 
         Pose robotPose = follower.pose(); // returns a Pose object
 
+        double distanceToHive = hiveTargeting.calculateDistanceToClosestTarget(robotPose);
+        gus.adjustShooterVelocity(distanceToHive);
+
         //Diving Function
         DrivePowers powers = new DrivePowers(
                 -gamepad1.left_stick_y * multiplier,
@@ -142,14 +145,14 @@ public class RGTeleOp extends OpMode {
             autoAim = !autoAim;
         }
 
-        if (gamepad1.backWasPressed()) {
+        if (gamepad1.dpadLeftWasPressed()) {
             //Reset Heading to 0
             follower.setPose(new Pose(follower.pose().x(), follower.pose().y(), 0));
         }
-        if (gamepad1.startWasPressed()) {
-            //Reset Position on Field
-            follower.setPose(new Pose(10, 132.5, follower.pose().heading()));
 
+        if (gamepad1.dpadRightWasPressed()) {
+            //Reset Position on Field
+            follower.setPose(new Pose(9, 134.6, follower.pose().heading()));
         }
 
 

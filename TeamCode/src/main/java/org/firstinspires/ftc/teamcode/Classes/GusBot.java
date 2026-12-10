@@ -48,6 +48,7 @@ public class GusBot {
     private Servo nectarGate;
     private CRServo blocker;
     private Servo indicator = null;
+    private boolean shootersOn = false;
 
 
 
@@ -144,14 +145,32 @@ public class GusBot {
         intakeBottom.setPower(0);
     }
 
-    public void shootersOn() {
+    public void setValueShootersOn() {
         pollen.setVelocity(POLLEN_SHOOTER_ON_VELOCITY);
         nectar.setVelocity(NECTAR_SHOOTER_ON_VELOCITY);
     }
 
+    public void setValueShootersOff() {
+        pollen.setVelocity(POLLEN_SHOOTER_ON_VELOCITY);
+        nectar.setVelocity(NECTAR_SHOOTER_ON_VELOCITY);
+    }
+
+    public void shootersOn() {
+        shootersOn = true;
+    }
+
     public void shootersOff() {
-        pollen.setVelocity(0);
-        nectar.setVelocity(0);
+        shootersOn = false;
+    }
+    public void adjustShooterVelocity(double distance) {
+        if (shootersOn) {
+            double target_pollen_velocity = 10.5 * distance + 1100;
+            pollen.setVelocity(target_pollen_velocity);
+            nectar.setVelocity(NECTAR_SHOOTER_ON_VELOCITY);
+        } else {
+            pollen.setVelocity(0);
+            nectar.setVelocity(0);
+        }
     }
 
     public double getPollenVelocity() {
