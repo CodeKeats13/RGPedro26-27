@@ -43,7 +43,7 @@ public class RGGardenAutonRangersYAY extends OpMode {
     private final Pose parkPose = p.of(14, 95, 0);
     private final Pose postGardenToParkControlPose = p.of(60, 72, 0);
     private final Pose flowerSideShootPose = p.of(60, 134, 90);
-    private final Pose preFlowerSideShootPose = p.of(60, 125, 90);
+    private final Pose preFlowerSideShootPose = p.of(63, 120, 90);
     private final Pose prePreFlowerSideShootPathPose = p.of(63, 10, 270);
     private final Pose flowerSideShootParkControlPose = p.of(44, 95, 0);
     private Path shootToGarden() {

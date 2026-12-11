@@ -19,7 +19,7 @@ public class GusBot {
     public static double INTAKE_FORWARD_PWR = 0.8;
     public static double INTAKE_BACKWARD_PWR = -0.8;
     public static double POLLEN_SHOOTER_ON_VELOCITY = 1600;
-    public static double NECTAR_SHOOTER_ON_VELOCITY = 1575;
+    public static double NECTAR_SHOOTER_ON_VELOCITY = 1585;
     public static double POLLEN_P = 200;
     public static double POLLEN_F = 13;
     public static double NECTAR_P = 200;
@@ -71,6 +71,7 @@ public class GusBot {
         intakeBottom.setDirection(DcMotor.Direction.REVERSE);
         nectar.setDirection(DcMotor.Direction.REVERSE);
         nectarGate.setDirection(Servo.Direction.REVERSE);
+        blocker.setDirection(CRServo.Direction.REVERSE);
 
 
         PIDFCoefficients pidfPollen = new PIDFCoefficients(POLLEN_P, 0, 0, POLLEN_F);
@@ -151,8 +152,8 @@ public class GusBot {
     }
 
     public void setValueShootersOff() {
-        pollen.setVelocity(POLLEN_SHOOTER_ON_VELOCITY);
-        nectar.setVelocity(NECTAR_SHOOTER_ON_VELOCITY);
+        pollen.setVelocity(0);
+        nectar.setVelocity(0);
     }
 
     public void shootersOn() {
@@ -164,7 +165,7 @@ public class GusBot {
     }
     public void adjustShooterVelocity(double distance) {
         if (shootersOn) {
-            double target_pollen_velocity = 10.5 * distance + 1100;
+            double target_pollen_velocity = 10.4 * distance + 1110;
             pollen.setVelocity(target_pollen_velocity);
             nectar.setVelocity(NECTAR_SHOOTER_ON_VELOCITY);
         } else {

@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.Classes.GusBot;
 import org.firstinspires.ftc.teamcode.Classes.HiveTargeting;
 import org.firstinspires.ftc.teamcode.Classes.OpModeStorage;
 import org.firstinspires.ftc.teamcode.Classes.RGAprilTag;
+import org.firstinspires.ftc.teamcode.TeleOp.Prism.OtherPrism.GoBildaPrismDriver;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
@@ -24,7 +25,7 @@ public class RGTeleOp extends OpMode {
 
     private Follower follower;
     private GusBot gus;
-    private RGAprilTag aprilTag;
+    //private RGAprilTag aprilTag;
     private boolean manual_exposure_set= false;
     private boolean slowMode;
     private boolean holdMode;
@@ -33,14 +34,17 @@ public class RGTeleOp extends OpMode {
     private HiveTargeting hiveTargeting;
     private double targetHeading;
     private ElapsedTime blockerRunTime = new ElapsedTime();
+    private ElapsedTime gameRunTime = new ElapsedTime();
+    private GoBildaPrismDriver prism;
 
     @Override
     public void init() {
+        prism = hardwareMap.get(GoBildaPrismDriver.class, "prism");
         follower = Constants.create(hardwareMap);
         gus = new GusBot();
         gus.init(hardwareMap);
-        aprilTag = new RGAprilTag();
-        aprilTag.initAprilTag(hardwareMap);
+        //aprilTag = new RGAprilTag();
+        //aprilTag.initAprilTag(hardwareMap);
         slowMode = false;
         holdMode = true;
         autoAim = false;
@@ -49,23 +53,24 @@ public class RGTeleOp extends OpMode {
         telemetry.update();
     }
 
-    @Override
-    public void init_loop() {
-        if (!manual_exposure_set) {
-            manual_exposure_set = aprilTag.setManualExposure(2, 225, telemetry);
-        } else {
-            aprilTag.detectionAprilTag(telemetry);
-            telemetry.addData("FLOWER HIVE IS UP",aprilTag.hiveIsUp(false));
-            telemetry.addData("GARDEN HIVE IS UP",aprilTag.hiveIsUp(true));
-
-        }
-        telemetry.update();
-    }
+//    @Override
+//    public void init_loop() {
+//        if (!manual_exposure_set) {
+//            manual_exposure_set = aprilTag.setManualExposure(2, 225, telemetry);
+//        } else {
+//            aprilTag.detectionAprilTag(telemetry);
+//            telemetry.addData("FLOWER HIVE IS UP",aprilTag.hiveIsUp(false));
+//            telemetry.addData("GARDEN HIVE IS UP",aprilTag.hiveIsUp(true));
+//
+//        }
+//        telemetry.update();
+//    }
 
     @Override
     public void start() {
         follower.setPose(OpModeStorage.autonomousEndPose);
         follower.update();
+        gameRunTime.reset();
     }
 
     @Override
@@ -169,6 +174,15 @@ public class RGTeleOp extends OpMode {
             autoAim = false;
         }
 
+        if (gamepad2.xWasPressed()) {
+            gus.setValueShootersOn();
+        }
+
+        if (gamepad2.yWasPressed()) {
+            gus.setValueShootersOff();
+            gus.closeGates();
+        }
+
         //Blocker
         if (gamepad2.yWasPressed()) {
             gus.blockerUp();
@@ -221,6 +235,34 @@ public class RGTeleOp extends OpMode {
 
         if (gamepad2.rightTriggerWasPressed()) {
             gus.closeNectar();
+        }
+
+        //End Lighting
+
+        // 0 is Green, 1 is Rainbow, 2 is RedBlink, 3 is RainbowSnake, 4 is Yellow, 5 is Violet.
+
+        if (gameRunTime.seconds() > 60 && gameRunTime.seconds() < 65) {
+            prism.loadAnimationsFromArtboard(GoBildaPrismDriver.Artboard.ARTBOARD_1);
+        }
+
+        if (gameRunTime.seconds() > 65 && gameRunTime.seconds() < 90) {
+            prism.loadAnimationsFromArtboard(GoBildaPrismDriver.Artboard.ARTBOARD_4);
+        }
+
+        if (gameRunTime.seconds() > 90 && gameRunTime.seconds() < 95) {
+            prism.loadAnimationsFromArtboard(GoBildaPrismDriver.Artboard.ARTBOARD_3);
+        }
+
+        if (gameRunTime.seconds() > 95 && gameRunTime.seconds() < 115) {
+            prism.loadAnimationsFromArtboard(GoBildaPrismDriver.Artboard.ARTBOARD_5);
+        }
+
+        if (gameRunTime.seconds() > 115 && gameRunTime.seconds() < 120) {
+            prism.loadAnimationsFromArtboard(GoBildaPrismDriver.Artboard.ARTBOARD_2);
+        }
+
+        if (gameRunTime.seconds() > 120) {
+            prism.loadAnimationsFromArtboard(GoBildaPrismDriver.Artboard.ARTBOARD_0);
         }
 
         //FTC Dash Telemetry
